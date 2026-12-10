@@ -7,7 +7,7 @@ services:
       NODE_ENV: production
       PORT: "3000"
       DATABASE_URL: "postgresql://postgres:${DB_PASSWORD}@postgres:5432/booking_engine?schema=public&connection_limit=15&pool_timeout=20"
-      CORS_ORIGIN: "https://duckdns.org"
+      CORS_ORIGIN: "https://booking-enginee.duckdns.org"
       LOCK_TTL_SECONDS: "300"
       MAX_SEATS_PER_RESERVATION: "8"
       LOCK_TIMEOUT_MS: "3000"
