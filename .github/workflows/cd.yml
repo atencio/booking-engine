@@ -1,0 +1,20 @@
+name: CD - Despliegue Manual a Producción
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Desplegar Booking Engine en EC2
+    runs-on: self-hosted
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Construir y levantar contenedores en EC2
+        env:
+          DB_PASSWORD: ${{ secrets.NEST_DB_PASSWORD }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: |
+          docker compose up -d --build

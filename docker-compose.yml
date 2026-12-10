@@ -1,0 +1,33 @@
+services:
+  api:
+    container_name: booking-api
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: "postgresql://postgres:${DB_PASSWORD}@postgres:5432/booking_engine?schema=public&connection_limit=15&pool_timeout=20"
+      CORS_ORIGIN: "https://duckdns.org"
+      LOCK_TTL_SECONDS: "300"
+      MAX_SEATS_PER_RESERVATION: "8"
+      LOCK_TIMEOUT_MS: "3000"
+      EXPIRATION_BATCH_SIZE: "200"
+      SEED_ON_BOOT: "true"
+      ALLOW_DEMO_RESET: "true"
+    expose:
+      - "3000"
+
+  frontend:
+    container_name: booking-frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+    restart: unless-stopped
+    expose:
+      - "80"
+
+networks:
+  default:
+    external: true
+    name: devops-net
